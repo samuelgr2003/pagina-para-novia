@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, mi chochete de algodon de azucar</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Arial", sans-serif;
+        background: #ffe76b; /* Amarillo suave */
+        color: #333;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+        margin-top: 40px;
+        padding: 0 20px;
+        color: #d18a00;
+    }
+
+    p {
+        font-size: 1.2rem;
+        padding: 0 20px;
+        line-height: 1.5;
+    }
+
+    .fotos {
+        margin-top: 30px;
+    }
+
+    .fotos img {
+        width: 85%;
+        max-width: 350px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        margin-bottom: 20px;
+    }
+
+    /* Corazones flotantes */
+    .corazon {
+        position: fixed;
+        bottom: -20px;
+        font-size: 25px;
+        color: #ff4788;
+        animation: subir 6s linear infinite;
+        opacity: 0.8;
+        z-index: 10;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(0) scale(1); opacity: 0.9; }
+        100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Partículas amarillas */
+    .particula {
+        position: fixed;
+        background: #fff28a;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: flotar 10s linear infinite;
+        opacity: 0.7;
+        z-index: 1;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+        100% { transform: translateY(-130vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Carta desplegable */
+    .carta-btn {
+        margin-top: 30px;
+        padding: 12px 20px;
+        background: #d18a00;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .carta {
+        display: none;
+        margin: 20px auto;
+        width: 85%;
+        max-width: 400px;
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: left;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Música -->
+<audio id="musica" autoplay loop>
+    <source src="nanatriste" type="audio/mp3">
+</audio>
+
+<h1>Para ti, mi amor 💛</h1>
+
+<p>
+    Esta página es solo para ti.  
+    Para recordarte lo mucho que significas, lo guapa que eres  
+    y lo increíble que es compartir la vida contigo.  
+    Gracias por ser mi persona favorita. 💛
+</p>
+
+<div class="fotos">
+    <img src="foto1.jpg" alt="Foto nuestra">
+    <img src="foto2.jpg" alt="Foto nuestra">
+    <img src="foto3.jpg" alt="Foto nuestra">
+    <img src="foto4.jpg" alt="Foto nuestra">
+    <img src="foto5.jpg" alt="Foto nuestra">
+    <img src="foto6.jpg" alt="Foto nuestra">
+</div>
+
+<button class="carta-btn" onclick="toggleCarta()">Abrir mi carta para ti 💛</button>
+
+<div class="carta" id="carta">
+    <p>
+       Chochete de madera, no sabes cuanto te quiero y lo mucho que te aprecio, aunque no pueda
+       demostrarlo todos los dias como te gustaria.
+       <br><br>
+       Siento no ser perfecto en muchas ocasiones, pero me esfuerzo cada dia en mejorar y darte
+       lo que te mereces, porque eres una reina.
+        <br><br>
+        Eres lo mejor que me ha pasado.  
+        Te quiero más de lo que puedo decir aquí. 💛
+    </p>
+</div>
+
+<script>
+    // Mostrar/Ocultar carta
+    function toggleCarta() {
+        const carta = document.getElementById("carta");
+        carta.style.display = carta.style.display === "block" ? "none" : "block";
+    }
+
+    // Crear corazones flotantes
+    setInterval(() => {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.textContent = "💛";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 8000);
+    }, 700);
+
+    // Crear partículas amarillas
+    setInterval(() => {
+        let p = document.createElement("div");
+        p.classList.add("particula");
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (8 + Math.random() * 6) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 12000);
+    }, 500);
+</script>
+
+</body>
+</html>
